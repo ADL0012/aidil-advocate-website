@@ -976,3 +976,216 @@ table.dash-table th {
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================
+   AIDIL PORTFOLIO — CENTER PORTRAIT LAYOUT
+========================================= */
+
+.portfolio-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  min-height: 690px;
+  padding: 55px 24px 75px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(35, 137, 190, .16), transparent 42%),
+    linear-gradient(145deg, #080e19, #0b1524 55%, #080e18);
+  border: 1px solid rgba(100, 190, 225, .16);
+  border-radius: 24px;
+}
+
+.hero-side-left,
+.hero-side-right {
+  position: relative;
+  z-index: 3;
+  padding: 24px;
+  background: rgba(12, 26, 43, .72);
+  border: 1px solid rgba(104, 190, 224, .2);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+}
+
+.hero-center {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.hero-photo-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 510px;
+  margin: auto 0 0;
+}
+
+.hero-photo-glow {
+  position: absolute;
+  width: 85%;
+  height: 65%;
+  bottom: 8%;
+  border-radius: 50%;
+  background: rgba(27, 157, 218, .2);
+  filter: blur(65px);
+  pointer-events: none;
+}
+
+.hero-center .portrait-image {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 125%;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  background: transparent !important;
+  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, .45));
+}
+
+.hero-center-name {
+  position: relative;
+  z-index: 5;
+  margin-top: -5px;
+  color: #fff;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: .08em;
+  line-height: 1;
+}
+
+.hero-center-footer {
+  margin-top: 12px;
+  color: #8bcde9;
+  font-size: .68rem;
+  letter-spacing: .2em;
+  text-align: center;
+}
+
+.hero-bottom-line {
+  position: absolute;
+  z-index: 5;
+  left: 25px;
+  right: 25px;
+  bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #91a7ba;
+  font-size: .65rem;
+  letter-spacing: .12em;
+}
+
+.hero-watermark {
+  position: absolute;
+  z-index: -1;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(130, 200, 230, .045);
+  font-family: Georgia, serif;
+  font-size: clamp(15rem, 30vw, 28rem);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero-side-left h2,
+.hero-side-right h2 {
+  color: #8bcde9;
+}
+
+.hero-side-left p,
+.hero-side-right p {
+  color: #b5c4d2;
+  line-height: 1.8;
+}
+
+.hero-side-left a,
+.hero-side-right a {
+  color: #e5c77d;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .portfolio-hero {
+    grid-template-columns: 1fr 1.1fr;
+  }
+
+  .hero-center {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-width: 520px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .hero-side-left {
+    grid-column: 1;
+  }
+
+  .hero-side-right {
+    grid-column: 2;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .portfolio-hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    min-height: auto;
+    padding: 28px 16px 65px;
+  }
+
+  .hero-center {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  .hero-photo-stage {
+    height: min(112vw, 440px);
+  }
+
+  .hero-center .portrait-image {
+    width: 115%;
+  }
+
+  .hero-side-left,
+  .hero-side-right {
+    grid-column: 1;
+    padding: 20px;
+  }
+
+  .hero-side-left {
+    grid-row: 2;
+  }
+
+  .hero-side-right {
+    grid-row: 3;
+  }
+
+  .hero-bottom-line {
+    left: 14px;
+    right: 14px;
+    font-size: .55rem;
+  }
+
+  .hero-center-name {
+    font-size: 2.3rem;
+  }
+}
