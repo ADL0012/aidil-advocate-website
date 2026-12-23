@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Owner — AIDIL, S.H., M.H.</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    .dash-shell { display: grid; grid-template-columns: 260px 1fr; gap: 1rem; padding: 1.25rem; max-width: 1400px; margin: 0 auto; }
+    @media (max-width: 860px) { .dash-shell { grid-template-columns: 1fr; } }
+    .dash-nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .dash-nav button {
+      text-align: left; padding: 0.55rem 0.75rem; border-radius: 10px;
+      background: transparent; color: rgba(226,232,240,0.85); border: 1px solid transparent;
+      cursor: pointer; font-size: 0.88rem;
+    }
+    .dash-nav button:hover, .dash-nav button.is-active {
+      background: rgba(212,175,55,0.12); border-color: rgba(212,175,55,0.38); color: #f8fafc;
+    }
+    .login-box { max-width: 420px; margin: 10vh auto; padding: 1.5rem; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.85rem; }
+    .field label { font-size: 0.82rem; color: rgba(226,232,240,0.8); }
+    .field input, .field textarea {
+      padding: 0.6rem 0.75rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(15,23,42,0.75); color: #f8fafc; font-size: 0.9rem;
+    }
+    .dash-table-wrap { overflow-x: auto; margin-top: 0.85rem; }
+    table.dash-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    table.dash-table th, table.dash-table td {
+      padding: 0.5rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; vertical-align: top;
+    }
+    table.dash-table th { color: #e6c665; white-space: nowrap; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+    .stat-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.8rem; }
+    .stat-val { font-size: 1.45rem; font-weight: 700; color: #e6c665; }
+    .msg-error { color: #fca5a5; font-size: 0.85rem; margin-top: 0.5rem; }
+    .msg-ok { color: #6ee7b7; font-size: 0.85rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <section id="login-view" class="glass-card login-box">
+    <span class="eyebrow">Akses Privat — Owner Only</span>
+    <h1 style="margin:0.2rem 0 0.5rem;font-size:1.35rem;">Dashboard Owner</h1>
+    <p class="placeholder-note">Hanya satu akun Owner. Tidak ada registrasi publik.</p>
+    <form id="owner-login-form" style="margin-top:1rem;">
+      <div class="field">
+        <label for="login-username">Username</label>
+        <input id="login-username" type="text" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-gold" style="width:100%;">Masuk</button>
+      <p id="login-message" class="msg-error" role="alert"></p>
+    </form>
+    <div style="margin-top:1rem;">
+      <a href="./index.html" class="btn btn-outline" style="width:100%;text-align:center;">Kembali ke Website Publik</a>
+    </div>
+  </section>
+
+  <section id="dashboard-view" class="dash-shell" hidden>
+    <aside class="glass-card">
+      <div style="margin-bottom:0.85rem;">
+        <span class="eyebrow">Owner Panel</span>
+        <div id="owner-identity" style="font-weight:700;color:#f8fafc;">OWNER</div>
+      </div>
+      <nav id="dash-menu" class="dash-nav" aria-label="Menu Dashboard Owner"></nav>
+      <div style="margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem;">
+        <a href="./index.html" class="btn btn-outline" style="text-align:center;">Lihat Website</a>
+        <button type="button" id="btn-logout" class="btn btn-outline">Logout</button>
+      </div>
+    </aside>
+
+    <main class="glass-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <div>
+          <span id="active-module-eyebrow" class="eyebrow">Ringkasan</span>
+          <h2 id="active-module-title" style="margin:0.15rem 0;">Dashboard</h2>
+        </div>
+        <button type="button" id="btn-refresh-module" class="btn btn-outline">Muat Ulang</button>
+      </div>
+      <p id="dash-status" class="placeholder-note" style="margin-top:0.4rem;"></p>
+      <div id="dash-content" style="margin-top:0.85rem;"></div>
+    </main>
+  </section>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>

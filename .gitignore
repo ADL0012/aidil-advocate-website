@@ -1,0 +1,16 @@
+# Secrets & local environment
+.env
+.env.*
+*.local
+credentials.json
+client_secret*.json
+
+# Clasp / GAS local auth
+.clasprc.json
+.clasp.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
