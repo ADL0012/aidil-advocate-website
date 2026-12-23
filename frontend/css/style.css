@@ -47,3 +47,43 @@ body {
     radial-gradient(circle at 85% 20%, rgba(30, 58, 138, 0.22), transparent 40%),
     linear-gradient(180deg, #060911 0%, #090e1a 55%, #05070e 100%);
   min-height: 100vh;
+  
+/* HERO CARD — PROPORSI FOTO LEBIH KECIL */
+.hero-card {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 1.5rem !important;
+  align-items: center !important;
+  min-height: 350px;
+}
+
+.hero-card h1 {
+  font-size: clamp(2rem, 3vw, 2.7rem) !important;
+  white-space: normal !important;
+}
+
+.hero-card .portrait-placeholder {
+  height: 320px !important;
+  min-height: 320px !important;
+  max-height: 320px;
+  width: 100%;
+}
+
+.hero-card .portrait-image {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+/* Tampilan ponsel */
+@media (max-width: 767px) {
+  .hero-card {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero-card .portrait-placeholder {
+    height: 300px !important;
+    min-height: 300px !important;
+  }
+}
+
