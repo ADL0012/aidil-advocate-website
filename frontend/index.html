@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d16">
-  <title>AIDIL, S.H., M.H. — Professional Cyber Portfolio</title>
-  <meta name="description" content="Website profesional Aidil, S.H., M.H. — Advokat dan pusat informasi hukum.">
+  <title>AIDIL, S.H., M.H. — Professional Legal Portfolio</title>
+  <meta name="description" content="Website profesional Aidil, S.H., M.H. — Advokat, edukasi hukum, penelitian dan layanan konsultasi hukum.">
   <link rel="stylesheet" href="./css/style.css">
 </head>
 
@@ -14,17 +14,18 @@
 
   <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
 
-  <!-- HEADER -->
-  <header class="site-header" role="banner">
+  <!-- TOP NAVIGATION -->
+  <header class="site-header">
     <div class="header-inner">
-      <a href="#beranda" class="brand" aria-label="Beranda Aidil">
+      <a href="#beranda" class="brand">
         <span class="brand-mark">A</span>
         <span>AIDIL <span class="brand-name">S.H., M.H.</span></span>
       </a>
 
       <button type="button" id="nav-toggle" class="nav-toggle"
-        aria-expanded="false" aria-controls="main-nav"
-        aria-label="Buka menu navigasi">☰</button>
+        aria-expanded="false" aria-controls="main-nav">
+        ☰
+      </button>
 
       <nav id="main-nav" class="main-nav" aria-label="Navigasi utama">
         <a href="#beranda" class="is-active">HOME</a>
@@ -39,7 +40,7 @@
     </div>
   </header>
 
-  <!-- RUNNING ADAGIUM -->
+  <!-- LEGAL INSIGHT TICKER -->
   <section class="ticker-bar" aria-label="Adagium Hukum">
     <div class="ticker-label">LEGAL INSIGHT</div>
     <div class="ticker-viewport">
@@ -47,9 +48,21 @@
     </div>
   </section>
 
+  <!-- LEFT ICON SIDEBAR -->
+  <aside class="portfolio-sidebar" aria-label="Navigasi cepat">
+    <a href="#beranda" aria-label="Beranda" title="Beranda">⌂</a>
+    <a href="#profil" aria-label="Profil" title="Profil">◉</a>
+    <a href="#layanan" aria-label="Layanan hukum" title="Layanan hukum">⚖</a>
+    <a href="#publikasi" aria-label="Publikasi" title="Publikasi">▤</a>
+    <a href="#pusat-hukum" aria-label="Pusat hukum" title="Pusat hukum">⌕</a>
+    <a href="#konsultasi" aria-label="Konsultasi" title="Konsultasi">✉</a>
+    <a href="#dokumentasi" aria-label="Dokumentasi" title="Dokumentasi">▧</a>
+    <a href="#kontak" aria-label="Kontak" title="Kontak">◎</a>
+  </aside>
+
   <main id="main-content" class="container redesign-main">
 
-    <!-- HERO / HOME -->
+    <!-- HERO PORTFOLIO -->
     <section id="beranda" class="redesign-hero">
 
       <div class="hero-copy">
@@ -58,9 +71,12 @@
           PERSONAL PROFESSIONAL PORTFOLIO
         </div>
 
-        <div class="hero-overline">ADVOCATE • LEGAL RESEARCHER</div>
+        <div class="hero-overline">ADVOCATE · LEGAL RESEARCHER</div>
 
-        <h1>AIDIL<br><span>S.H., M.H.</span></h1>
+        <h1>
+          AIDIL<br>
+          <span>S.H., M.H.</span>
+        </h1>
 
         <p class="hero-description">
           Advokat dan pemerhati hukum. Menghadirkan perspektif,
@@ -89,7 +105,7 @@
           <div class="portrait-placeholder">
             <img
               src="./assets/images/aidil-profile.webp"
-              alt="Foto profesional Aidil, S.H., M.H."
+              alt="Potret profesional Aidil, S.H., M.H."
               class="portrait-image"
               loading="eager"
               decoding="async"
@@ -108,14 +124,13 @@
       <div class="hero-index">01 — PERSONAL PORTFOLIO</div>
     </section>
 
-    <!-- QUICK INFORMATION -->
-    <section class="intro-strip" aria-label="Informasi singkat">
-
+    <!-- INTRODUCTION STRIP -->
+    <section class="intro-strip" aria-label="Identitas profesional">
       <div class="intro-strip-item">
         <span class="intro-number">01</span>
         <div>
-          <strong>PROFESSIONAL</strong>
-          <span>Advocate Profile</span>
+          <strong>LEGAL PROFESSION</strong>
+          <span>Advocacy & Legal Services</span>
         </div>
       </div>
 
@@ -123,36 +138,34 @@
         <span class="intro-number">02</span>
         <div>
           <strong>LEGAL KNOWLEDGE</strong>
-          <span>Research & Education</span>
+          <span>Research & Legal Education</span>
         </div>
       </div>
 
       <div class="intro-strip-item">
         <span class="intro-number">03</span>
         <div>
-          <strong>CONSULTATION</strong>
-          <span>Legal Assistance</span>
+          <strong>PROFESSIONAL VALUES</strong>
+          <span>Integrity & Justice</span>
         </div>
       </div>
-
     </section>
 
     <!-- OVERVIEW -->
-    <section class="redesign-section" aria-label="Informasi aktivitas">
-
+    <section class="redesign-section" aria-label="Informasi utama">
       <div class="section-heading">
         <div>
           <span class="eyebrow">SYSTEM OVERVIEW</span>
-          <h2>Personal Dashboard</h2>
+          <h2>Professional Dashboard</h2>
         </div>
-        <span class="section-index">SECTION / 01</span>
+        <span class="section-index">OVERVIEW / 001</span>
       </div>
 
       <div class="overview-grid">
 
         <article class="overview-card">
-          <span class="eyebrow">LOCAL TIME / WITA</span>
-          <span class="card-index">01</span>
+          <span class="eyebrow">LOCAL TIME</span>
+          <span class="card-index">01 / TIME</span>
           <div id="live-time" class="clock-value">--:--:--</div>
           <div id="live-date" class="clock-meta">Memuat tanggal...</div>
           <div id="live-timezone" class="clock-meta">WITA (UTC+8)</div>
@@ -160,32 +173,22 @@
 
         <article class="overview-card">
           <span class="eyebrow">ADVOCATE STATUS</span>
-          <span class="card-index">02</span>
-
+          <span class="card-index">02 / STATUS</span>
           <div class="status-display">
             <span id="advocate-status-badge" class="status-badge status-available">
               <span class="status-dot" aria-hidden="true"></span>
               <span id="advocate-status-text">TERSEDIA</span>
             </span>
           </div>
-
-          <p>
-            Informasi status ketersediaan advokat.
-            Status bukan jaminan penerimaan konsultasi.
-          </p>
+          <p>Status ketersediaan advokat. Bukan jaminan penerimaan konsultasi.</p>
         </article>
 
         <article class="overview-card overview-private">
           <span class="eyebrow">PRIVATE OWNER AREA</span>
-          <span class="card-index">03</span>
+          <span class="card-index">03 / PRIVATE</span>
           <h3>Jadwal Sidangku</h3>
-          <p>
-            Area privat untuk pengelolaan jadwal sidang
-            dan aktivitas profesional Owner.
-          </p>
-          <a href="./dashboard.html" class="text-link">
-            OPEN OWNER DASHBOARD ↗
-          </a>
+          <p>Informasi jadwal sidang bersifat privat dan hanya dapat diakses oleh Owner.</p>
+          <a href="./dashboard.html" class="btn btn-outline">OPEN PRIVATE AREA ↗</a>
         </article>
 
       </div>
@@ -193,117 +196,111 @@
 
     <!-- PROFILE -->
     <section id="profil" class="redesign-section">
-
       <div class="section-heading">
         <div>
-          <span class="eyebrow">ABOUT ME</span>
+          <span class="eyebrow">ABOUT THE ADVOCATE</span>
           <h2>Professional Identity</h2>
         </div>
-        <span class="section-index">SECTION / 02</span>
+        <span class="section-index">PROFILE / 002</span>
       </div>
 
-      <article class="profile-layout">
+      <div class="profile-layout">
         <div class="profile-number">01</div>
 
         <div class="profile-content">
           <span class="eyebrow">CURRICULUM VITAE</span>
-          <h3>Profil &amp; Perjalanan Profesional</h3>
+          <h3>Profil & Pengalaman Profesional</h3>
           <p>
-            Bagian ini memuat identitas profesional, pendidikan,
+            Ruang profil profesional untuk menampilkan pendidikan,
             pengalaman organisasi, pengalaman advokasi, pelatihan,
-            publikasi, dan penghargaan.
+            penelitian, publikasi, dan rekam jejak profesional.
           </p>
-          <a href="#kontak" class="text-link">LIHAT INFORMASI PROFIL ↗</a>
+          <a href="#kontak" class="btn btn-outline">PROFESSIONAL CONTACT ↗</a>
         </div>
 
         <div class="profile-side-note">
-          <span>PROFILE</span>
-          <strong>AIDIL</strong>
-          <span>S.H., M.H.</span>
-          <span>INDONESIA</span>
+          <strong>CV / 01</strong>
+          PROFESSIONAL
+          <br>
+          ADVOCATE
+          <br>
+          INDONESIA
         </div>
-      </article>
-
+      </div>
     </section>
 
     <!-- LEGAL SERVICES -->
     <section id="layanan" class="redesign-section">
-
       <div class="section-heading">
         <div>
-          <span class="eyebrow">LEGAL SERVICES</span>
-          <h2>Layanan Hukum</h2>
+          <span class="eyebrow">LEGAL PRACTICE</span>
+          <h2>Legal Services</h2>
         </div>
-        <span class="section-index">SECTION / 03</span>
+        <span class="section-index">SERVICES / 003</span>
       </div>
 
-      <article class="services-panel">
+      <div class="services-panel">
         <div class="services-panel-heading">
           <div>
-            <span class="eyebrow">PROFESSIONAL LEGAL ASSISTANCE</span>
-            <h3>Ruang Lingkup Layanan</h3>
+            <span class="eyebrow">PRACTICE AREAS</span>
+            <h3>Layanan Hukum Profesional</h3>
           </div>
-          <span class="services-count">15 CATEGORIES</span>
+          <span class="services-count">15 PRACTICE AREAS</span>
         </div>
 
-        <p class="placeholder-note">
-          Katalog layanan hukum yang diterbitkan dan dikelola
-          melalui Dashboard Owner.
+        <p>
+          Informasi kategori layanan hukum dan status publikasi
+          dikelola melalui Dashboard Owner.
         </p>
 
-        <div id="services-list" style="margin-top:1rem;"></div>
-      </article>
-
+        <div id="services-list" style="margin-top:1.2rem;"></div>
+      </div>
     </section>
 
     <!-- PUBLICATIONS -->
     <section id="publikasi" class="redesign-section">
-
       <div class="section-heading">
         <div>
-          <span class="eyebrow">WRITING &amp; PUBLICATION</span>
-          <h2>Ideas &amp; Perspectives</h2>
+          <span class="eyebrow">WRITING & PUBLICATION</span>
+          <h2>Ideas & Publications</h2>
         </div>
-        <span class="section-index">SECTION / 04</span>
+        <span class="section-index">PUBLICATIONS / 004</span>
       </div>
 
-      <article class="publication-feature">
-        <div class="publication-symbol" aria-hidden="true">A</div>
-
+      <div class="publication-feature">
+        <div class="publication-symbol">§</div>
         <div>
           <span class="eyebrow">LEGAL WRITING ARCHIVE</span>
-          <h3>Artikel, Opini &amp; Karya Ilmiah</h3>
+          <h3>Artikel, Opini & Karya Ilmiah</h3>
           <p>
             Ruang publikasi untuk artikel hukum, opini,
-            analisis peraturan dan putusan, kajian kasus,
-            serta karya akademik.
+            analisis peraturan, putusan pengadilan,
+            kajian kasus, dan karya akademik.
           </p>
         </div>
-      </article>
-
+      </div>
     </section>
 
-    <!-- LEGAL KNOWLEDGE -->
+    <!-- LEGAL KNOWLEDGE CENTER -->
     <section id="pusat-hukum" class="redesign-section">
-
       <div class="section-heading">
         <div>
           <span class="eyebrow">LEGAL KNOWLEDGE CENTER</span>
-          <h2>Explore Legal Knowledge</h2>
+          <h2>Research & Legal Information</h2>
         </div>
-        <span class="section-index">SECTION / 05</span>
+        <span class="section-index">RESEARCH / 005</span>
       </div>
 
       <div class="knowledge-grid">
 
         <article class="knowledge-card">
           <div class="knowledge-card-top">
-            <span class="knowledge-icon">Aa</span>
-            <span class="eyebrow">LEGAL DICTIONARY</span>
+            <span class="knowledge-icon">§</span>
+            <span class="eyebrow">LEGAL TERMINOLOGY</span>
           </div>
 
           <h3>Kamus Hukum</h3>
-          <p>Temukan pengertian dan istilah dalam dunia hukum.</p>
+          <p>Temukan pengertian dan penjelasan istilah hukum.</p>
 
           <form id="dictionary-search-form" class="inline-search" role="search">
             <input
@@ -323,7 +320,7 @@
         <article class="knowledge-card">
           <div class="knowledge-card-top">
             <span class="knowledge-icon">?</span>
-            <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+            <span class="eyebrow">LEGAL QUESTIONS</span>
           </div>
 
           <h3>FAQ Hukum</h3>
@@ -349,165 +346,137 @@
 
     <!-- CONSULTATION -->
     <section id="konsultasi" class="redesign-section">
-
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">LEGAL CONSULTATION</span>
-          <h2>Let's Discuss Your Legal Matters</h2>
-        </div>
-        <span class="section-index">SECTION / 06</span>
-      </div>
-
-      <article class="consultation-section">
+      <div class="consultation-section">
         <div class="consultation-content">
-          <span class="eyebrow">CONSULTATION CHANNEL</span>
-          <h2>Memahami persoalan hukum dimulai dari informasi yang tepat.</h2>
+          <span class="eyebrow">LET'S DISCUSS YOUR LEGAL MATTER</span>
+          <h2>Butuh Pendampingan atau Informasi Hukum?</h2>
           <p>
-            Gunakan kanal konsultasi untuk menyampaikan
-            kebutuhan informasi dan bantuan hukum.
-            Pemeriksaan konflik kepentingan tetap menjadi
-            bagian dari proses internal.
+            Sampaikan kebutuhan hukum melalui kanal konsultasi.
+            Setiap permohonan akan mengikuti proses pemeriksaan
+            dan penanganan yang berlaku.
           </p>
-          <a href="#kontak" class="btn btn-gold">HUBUNGI ADVOKAT ↗</a>
+          <a href="#kontak" class="btn btn-gold">MULAI KONSULTASI ↗</a>
         </div>
 
         <div class="consultation-aside">
-          <div class="consultation-symbol">§</div>
-          <span>LEGAL · CONSULTATION · ASSISTANCE</span>
+          <div class="consultation-symbol">⚖</div>
+          LEGAL CONSULTATION
         </div>
-      </article>
-
+      </div>
     </section>
 
     <!-- DOCUMENTATION -->
     <section id="dokumentasi" class="redesign-section">
-
       <div class="section-heading">
         <div>
-          <span class="eyebrow">ACTIVITY &amp; DOCUMENTATION</span>
-          <h2>Professional Archive</h2>
+          <span class="eyebrow">ACTIVITY & DOCUMENTATION</span>
+          <h2>Professional Activities</h2>
         </div>
-        <span class="section-index">SECTION / 07</span>
+        <span class="section-index">GALLERY / 006</span>
       </div>
 
-      <article class="documentation-panel">
-        <div class="documentation-mark">07 /</div>
+      <div class="documentation-panel">
+        <div class="documentation-mark">▧</div>
         <div>
-          <span class="eyebrow">GALLERY &amp; REPORT</span>
-          <h3>Dokumentasi Kegiatan</h3>
+          <span class="eyebrow">DOCUMENTATION ARCHIVE</span>
+          <h3>Dokumentasi & Kegiatan Advokasi</h3>
           <p>
-            Dokumentasi kegiatan profesional dan advokasi
-            dengan tetap memperhatikan perlindungan
-            kerahasiaan klien dan perkara.
+            Dokumentasi kegiatan profesional, pendidikan hukum,
+            penelitian, dan aktivitas advokasi dengan tetap
+            memperhatikan kerahasiaan klien dan perkara.
           </p>
         </div>
-      </article>
-
+      </div>
     </section>
 
     <!-- CONTACT -->
     <section id="kontak" class="redesign-section">
-
       <div class="section-heading">
         <div>
           <span class="eyebrow">GET IN TOUCH</span>
-          <h2>Contact &amp; Information</h2>
+          <h2>Official Contact</h2>
         </div>
-        <span class="section-index">SECTION / 08</span>
+        <span class="section-index">CONTACT / 007</span>
       </div>
 
-      <article class="contact-layout">
+      <div class="contact-layout">
         <div>
-          <span class="eyebrow">OFFICIAL CONTACT</span>
-          <h3>Terhubung untuk kebutuhan hukum Anda.</h3>
+          <span class="eyebrow">CONTACT INFORMATION</span>
+          <h3>Hubungi Kami</h3>
           <p>
-            Informasi kontak resmi dan jam layanan
-            akan ditampilkan pada bagian ini.
+            Informasi kontak dan jam layanan resmi
+            akan ditampilkan setelah dikelola oleh Owner.
           </p>
         </div>
 
         <div class="contact-details">
           <div>
             <span>WHATSAPP</span>
-            <strong>[Belum diatur]</strong>
+            <strong>Informasi belum tersedia</strong>
           </div>
           <div>
             <span>EMAIL</span>
-            <strong>[Belum diatur]</strong>
+            <strong>Informasi belum tersedia</strong>
           </div>
           <div>
-            <span>ADDRESS</span>
-            <strong>[Belum diatur]</strong>
+            <span>OFFICE ADDRESS</span>
+            <strong>Informasi belum tersedia</strong>
           </div>
           <div>
-            <span>SERVICE HOURS</span>
-            <strong>[Belum diatur]</strong>
+            <span>OFFICE HOURS</span>
+            <strong>Informasi belum tersedia</strong>
           </div>
         </div>
-      </article>
-
+      </div>
     </section>
 
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer redesign-footer">
+  <footer class="redesign-footer">
     <div class="container">
       <div class="footer-main">
-        <div>
-          <div class="footer-brand">AIDIL <span>S.H., M.H.</span></div>
-          <p>Professional Advocate &amp; Legal Knowledge Platform</p>
-        </div>
-        <span class="eyebrow">INTEGRITY · KNOWLEDGE · JUSTICE</span>
+        <div class="footer-brand">AIDIL <span>S.H., M.H.</span></div>
+        <span class="eyebrow">PROFESSIONAL LEGAL PORTFOLIO</span>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 AIDIL, S.H., M.H.</span>
-        <span>Informasi hukum bukan jaminan hasil perkara.</span>
+        <span>© 2026 AIDIL, S.H., M.H. All Rights Reserved.</span>
+        <span>JUSTICE · INTEGRITY · PROFESSIONALISM</span>
       </div>
+
+      <p class="placeholder-note">
+        Informasi pada website ini bukan opini hukum final
+        atau jaminan hasil suatu perkara.
+      </p>
     </div>
   </footer>
 
   <!-- AIDIL AI -->
-  <button
-    type="button"
-    id="aidil-ai-fab"
-    class="ai-fab"
-    aria-expanded="false"
-    aria-controls="aidil-ai-panel"
-  >
+  <button type="button" id="aidil-ai-fab" class="ai-fab"
+    aria-expanded="false" aria-controls="aidil-ai-panel">
     <span aria-hidden="true">✦</span>
     <span>AIDIL AI</span>
   </button>
 
-  <aside
-    id="aidil-ai-panel"
-    class="ai-panel"
-    role="dialog"
-    aria-labelledby="aidil-ai-title"
-    hidden
-  >
+  <aside id="aidil-ai-panel" class="ai-panel"
+    role="dialog" aria-labelledby="aidil-ai-title" hidden>
     <div class="ai-panel-header">
       <strong id="aidil-ai-title">AIDIL AI — Asisten Informasi Hukum</strong>
-      <button
-        type="button"
-        id="aidil-ai-close"
-        class="ai-close"
-        aria-label="Tutup panel AIDIL AI"
-      >✕</button>
+      <button type="button" id="aidil-ai-close" class="ai-close"
+        aria-label="Tutup panel AIDIL AI">✕</button>
     </div>
 
     <p class="placeholder-note">
-      AIDIL AI adalah asisten digital informasi hukum.
-      Integrasi layanan AI mengikuti konfigurasi Owner.
+      AIDIL AI adalah asisten digital informasi hukum,
+      bukan pengganti advokat manusia.
     </p>
 
-    <a href="#konsultasi" class="btn btn-gold" style="width:100%;">
+    <a href="#konsultasi" class="btn btn-gold">
       Ajukan Konsultasi
     </a>
   </aside>
 
-  <!-- SCRIPTS -->
   <script src="./js/config.js"></script>
   <script src="./js/api.js"></script>
   <script src="./js/app.js"></script>
