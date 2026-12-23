@@ -199,12 +199,13 @@ body {
 }
 
 .ticker-track {
-  display: inline-flex;
+  display: flex;
+  width: max-content;
   align-items: center;
   gap: 3rem;
   white-space: nowrap;
-  padding-left: 100%;
-  animation: ticker-scroll 28s linear infinite;
+  will-change: transform;
+  animation: ticker-scroll 110s linear infinite;
 }
 
 .ticker-bar:hover .ticker-track,
@@ -226,7 +227,7 @@ body {
 
 @keyframes ticker-scroll {
   0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
+  100% { transform: translateX(-50%); }
 }
 
 /* --- Glass Cards & Bento Grid --- */
