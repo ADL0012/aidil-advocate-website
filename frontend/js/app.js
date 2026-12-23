@@ -159,6 +159,28 @@
     });
   }
 
+  // --- Koleksi Default Adagium Hukum Klasik (otomatis diganti bila sheet ADAGIUM_HUKUM diisi Owner) ---
+  const DEFAULT_ADAGIUM = [
+    { text: 'Fiat justitia ruat caelum', translation: 'Hendaklah keadilan ditegakkan sekalipun langit akan runtuh', source: 'Adagium Klasik' },
+    { text: 'Ubi societas ibi ius', translation: 'Di mana ada masyarakat, di situ ada hukum', source: 'Cicero' },
+    { text: 'Audi et alteram partem', translation: 'Dengarkanlah juga pihak yang lain', source: 'Asas Hukum Acara' },
+    { text: 'Presumption of innocence', translation: 'Setiap orang dianggap tidak bersalah sampai terbukti bersalah berdasarkan putusan berkekuatan hukum tetap', source: 'Asas Praduga Tak Bersalah' },
+    { text: 'Nullum delictum nulla poena sine praevia lege poenali', translation: 'Tiada suatu perbuatan dapat dipidana kecuali berdasarkan ketentuan pidana yang telah ada sebelumnya', source: 'Asas Legalitas' },
+    { text: 'Lex specialis derogat legi generali', translation: 'Hukum yang bersifat khusus mengesampingkan hukum yang bersifat umum', source: 'Asas Penafsiran Hukum' },
+    { text: 'Lex superior derogat legi inferiori', translation: 'Hukum yang lebih tinggi mengesampingkan hukum yang lebih rendah', source: 'Asas Hierarki Peraturan' },
+    { text: 'Lex posterior derogat legi priori', translation: 'Hukum yang baru mengesampingkan hukum yang lama', source: 'Asas Penafsiran Hukum' },
+    { text: 'Pacta sunt servanda', translation: 'Setiap perjanjian yang dibuat secara sah berlaku sebagai undang-undang bagi para pembuatnya', source: 'Asas Hukum Perjanjian' },
+    { text: 'Actori incumbit probatio', translation: 'Siapa yang mendalilkan, dialah yang wajib membuktikan', source: 'Asas Pembuktian' },
+    { text: 'Ignorantia juris non excusat', translation: 'Ketidaktahuan akan hukum tidak dapat memaafkan seseorang', source: 'Asas Fiksi Hukum' },
+    { text: 'Ne bis in idem', translation: 'Perkara yang sama tidak boleh dituntut atau diadili dua kali', source: 'Asas Hukum Acara' },
+    { text: 'Equality before the law', translation: 'Setiap orang memiliki kedudukan yang sama di hadapan hukum', source: 'Asas Negara Hukum' },
+    { text: 'In dubio pro reo', translation: 'Apabila terjadi keraguan, maka putusan harus menguntungkan terdakwa', source: 'Asas Hukum Pidana' },
+    { text: 'Unus testis nullus testis', translation: 'Satu orang saksi bukanlah saksi', source: 'Asas Pembuktian' },
+    { text: 'Salus populi suprema lex esto', translation: 'Keselamatan rakyat adalah hukum yang tertinggi', source: 'Cicero' },
+    { text: 'Ius curia novit', translation: 'Hakim dianggap mengetahui hukumnya', source: 'Asas Hukum Acara' },
+    { text: 'Summum ius summa iniuria', translation: 'Penerapan hukum yang terlalu kaku dapat menimbulkan ketidakadilan yang besar', source: 'Cicero' }
+  ];
+
   // --- Uji Koneksi Backend ---
   async function checkBackendConnection() {
     const statusEl = document.getElementById('backend-status-text');
@@ -188,8 +210,10 @@
           activeTimezoneLabel = boot.data.identity.timezoneLabel || activeTimezone;
           updateClock();
         }
-        if (Array.isArray(boot.data.adagium)) {
-          renderAdagium(boot.data.adagium);
+        if (Array.isArray(boot.data.adagium) && boot.data.adagium.length > 0) {
+          const isPlaceholderOnly = boot.data.adagium.length === 1 &&
+            String(boot.data.adagium[0].id || '').indexOf('PLACEHOLDER') !== -1;
+          renderAdagium(isPlaceholderOnly ? DEFAULT_ADAGIUM : boot.data.adagium);
         }
       }
     } else {
@@ -208,13 +232,7 @@
     initMobileNav();
     initAiDrawer();
     renderAdvocateStatus('TERSEDIA');
-    renderAdagium([
-      {
-        text: '[Placeholder: Adagium hukum akan dimuat dari Google Sheets]',
-        translation: 'Tambahkan adagium terverifikasi beserta sumber melalui Dashboard Owner.',
-        source: ''
-      }
-    ]);
+    renderAdagium(DEFAULT_ADAGIUM);
 
     const btnTest = document.getElementById('btn-test-backend');
     if (btnTest) btnTest.addEventListener('click', checkBackendConnection);
