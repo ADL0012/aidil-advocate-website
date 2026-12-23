@@ -24,6 +24,24 @@
     'Penyelesaian Sengketa dan Layanan Hukum Umum'
   ];
 
+  const DEFAULT_DICTIONARY = [
+    { TERM: 'Advokat', CATEGORY: 'Profesi Hukum', DEFINITION: 'Orang yang berprofesi memberi jasa hukum, baik di dalam maupun di luar pengadilan yang memenuhi persyaratan berdasarkan ketentuan undang-undang.', LEGAL_BASIS: 'UU No. 18 Tahun 2003 tentang Advokat' },
+    { TERM: 'Somasi', CATEGORY: 'Hukum Perdata', DEFINITION: 'Peringatan atau teguran tertulis yang diberikan kepada debitur atau pihak tertentu agar memenuhi kewajiban prestasinya dalam jangka waktu tertentu sebelum ditempuh jalur hukum.', LEGAL_BASIS: 'KUHPerdata (Buku III tentang Perikatan)' },
+    { TERM: 'Wanprestasi', CATEGORY: 'Hukum Perdata', DEFINITION: 'Keadaan ketika salah satu pihak dalam perjanjian tidak melaksanakan kewajiban yang telah disepakati, terlambat melaksanakan, atau melaksanakan tetapi tidak sesuai perjanjian.', LEGAL_BASIS: 'KUHPerdata (Buku III tentang Perikatan)' },
+    { TERM: 'Perbuatan Melawan Hukum (PMH)', CATEGORY: 'Hukum Perdata', DEFINITION: 'Setiap perbuatan yang melanggar hukum dan membawa kerugian kepada orang lain, sehingga mewajibkan pihak yang karena salahnya menimbulkan kerugian tersebut untuk mengganti kerugian.', LEGAL_BASIS: 'KUHPerdata' },
+    { TERM: 'Gugatan', CATEGORY: 'Hukum Acara Perdata', DEFINITION: 'Permohonan yang diajukan oleh penggugat kepada pengadilan agar pengadilan memeriksa dan memutus suatu sengketa perdata terhadap tergugat.', LEGAL_BASIS: 'HIR / RBg' },
+    { TERM: 'Eksepsi', CATEGORY: 'Hukum Acara', DEFINITION: 'Tangkisan atau keberatan yang diajukan tergugat atau terdakwa terhadap hal-hal yang bersifat formal/prosedural tanpa langsung menyentuh pokok perkara.', LEGAL_BASIS: 'HIR / RBg / KUHAP' },
+    { TERM: 'Praduga Tak Bersalah', CATEGORY: 'Hukum Pidana', DEFINITION: 'Asas bahwa setiap orang yang disangka, ditangkap, ditahan, dituntut, atau dihadapkan di muka sidang pengadilan wajib dianggap tidak bersalah sampai ada putusan pengadilan yang berkekuatan hukum tetap.', LEGAL_BASIS: 'UU No. 48 Tahun 2009 tentang Kekuasaan Kehakiman & KUHAP' },
+    { TERM: 'Daluwarsa', CATEGORY: 'Hukum Umum', DEFINITION: 'Lewatnya jangka waktu tertentu menurut undang-undang yang dapat mengakibatkan timbulnya suatu hak atau hapusnya hak untuk menuntut atau melaksanakan penuntutan hukum.', LEGAL_BASIS: 'KUHPerdata & KUHP' },
+    { TERM: 'Mediasi', CATEGORY: 'Penyelesaian Sengketa', DEFINITION: 'Cara penyelesaian sengketa melalui proses perundingan untuk memperoleh kesepakatan para pihak dengan dibantu oleh mediator yang netral.', LEGAL_BASIS: 'PERMA tentang Prosedur Mediasi di Pengadilan' },
+    { TERM: 'Legal Opinion', CATEGORY: 'Layanan Hukum', DEFINITION: 'Pendapat hukum tertulis yang disusun oleh advokat atau konsultan hukum berdasarkan fakta dan peraturan perundang-undangan yang berlaku untuk menjawab persoalan hukum tertentu.', LEGAL_BASIS: 'Praktik Profesi Advokat' },
+    { TERM: 'Surat Kuasa Khusus', CATEGORY: 'Hukum Acara', DEFINITION: 'Pemberian kuasa tertulis dari pemberi kuasa kepada penerima kuasa (seperti advokat) untuk mewakili kepentingan hukum dalam suatu perkara atau tindakan hukum tertentu.', LEGAL_BASIS: 'KUHPerdata & HIR/RBg' },
+    { TERM: 'Ne Bis In Idem', CATEGORY: 'Hukum Acara', DEFINITION: 'Asas yang melarang seseorang dituntut atau diadili dua kali atas perbuatan atau perkara yang sama setelah adanya putusan pengadilan yang berkekuatan hukum tetap.', LEGAL_BASIS: 'KUHP & Hukum Acara' },
+    { TERM: 'Putusan Inkracht', CATEGORY: 'Hukum Acara', DEFINITION: 'Putusan pengadilan yang telah memperoleh kekuatan hukum tetap sehingga tidak dapat lagi diajukan upaya hukum biasa (banding atau kasasi).', LEGAL_BASIS: 'KUHAP & Hukum Acara Perdata' },
+    { TERM: 'Force Majeure', CATEGORY: 'Hukum Perdata', DEFINITION: 'Keadaan memaksa di luar kendali para pihak yang menghalangi pemenuhan kewajiban perjanjian tanpa adanya kesalahan pihak tersebut.', LEGAL_BASIS: 'KUHPerdata (Buku III tentang Perikatan)' },
+    { TERM: 'Restorative Justice', CATEGORY: 'Hukum Pidana', DEFINITION: 'Pendekatan penyelesaian perkara tindak pidana yang menekankan pemulihan kembali pada keadaan semula dan keseimbangan perlindungan kepentingan korban serta pelaku.', LEGAL_BASIS: 'Ketentuan Peradilan Pidana yang Berlaku' }
+  ];
+
   function createEl(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -116,6 +134,7 @@
 
   async function loadPublicModules() {
     renderServicesCatalogue([]);
+    renderDictionary(DEFAULT_DICTIONARY, '');
 
     if (!window.ApiClient || !window.ApiClient.isConfigured()) return;
 
@@ -126,8 +145,20 @@
     ]);
 
     if (svcRes && svcRes.ok) renderServicesCatalogue(svcRes.data);
-    if (dictRes && dictRes.ok) renderDictionary(dictRes.data, '');
+    if (dictRes && dictRes.ok && Array.isArray(dictRes.data) && dictRes.data.length > 0) {
+      renderDictionary(dictRes.data, '');
+    }
     if (faqRes && faqRes.ok) renderFaq(faqRes.data, '');
+  }
+
+  function filterDefaultDictionary(query) {
+    const q = String(query || '').toLowerCase();
+    if (!q) return DEFAULT_DICTIONARY;
+    return DEFAULT_DICTIONARY.filter(function (item) {
+      return String(item.TERM || '').toLowerCase().indexOf(q) !== -1 ||
+        String(item.DEFINITION || '').toLowerCase().indexOf(q) !== -1 ||
+        String(item.CATEGORY || '').toLowerCase().indexOf(q) !== -1;
+    });
   }
 
   function initSearchForms() {
@@ -140,8 +171,8 @@
         const container = document.getElementById('dictionary-results');
         if (container) container.textContent = 'Mencari istilah...';
         const res = await window.ApiClient.getPublicDictionary(q);
-        if (res && res.ok) renderDictionary(res.data, q);
-        else renderDictionary([], q);
+        if (res && res.ok && Array.isArray(res.data) && res.data.length > 0) renderDictionary(res.data, q);
+        else renderDictionary(filterDefaultDictionary(q), q);
       });
     }
 
